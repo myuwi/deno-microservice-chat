@@ -1,0 +1,105 @@
+# Used for testing the whole deployment locally
+services:
+  user:
+    image: deno_chatapp_user
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    environment:
+      SESSION_SECRET_PUBLIC: |
+        -----BEGIN PUBLIC KEY-----
+        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvhzMgzNKGo2+gmPRDc8V
+        4DSog9QRW0F5XuXSh32I0vmgHirZlTNYdY/2U3UAd+cWgEdQYIA/zbEwV7QE858U
+        cMlsTfeU/Zggousmlr+tydFRf8R4iNgOZCcE4TKLN39fwf0UQEW2QjJnZtqfnR6a
+        KO0cziDQyye55qmSLnq752Loc6aPrv2uccu+TPG2xe3cCVjBMC9GLwH7hYrQr1NH
+        HPst8wt5zDbHnyuWdRHueDKStSY1YJOec456wWx8Kj37jFjvdgVc1MOA6pHwRlTo
+        oFzyjuUNblbOaVkd4MEP+z1b73020qu+G0IFhScDKnqAZrjsK/ZLJEmoW88Nz1Jl
+        WQIDAQAB
+        -----END PUBLIC KEY-----
+      SESSION_SECRET_PRIVATE: |
+        -----BEGIN PRIVATE KEY-----
+        MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC+HMyDM0oajb6C
+        Y9ENzxXgNKiD1BFbQXle5dKHfYjS+aAeKtmVM1h1j/ZTdQB35xaAR1BggD/NsTBX
+        tATznxRwyWxN95T9mCCi6yaWv63J0VF/xHiI2A5kJwThMos3f1/B/RRARbZCMmdm
+        2p+dHpoo7RzOINDLJ7nmqZIuervnYuhzpo+u/a5xy75M8bbF7dwJWMEwL0YvAfuF
+        itCvU0cc+y3zC3nMNsefK5Z1Ee54MpK1JjVgk55zjnrBbHwqPfuMWO92BVzUw4Dq
+        kfBGVOigXPKO5Q1uVs5pWR3gwQ/7PVvvfTbSq74bQgWFJwMqeoBmuOwr9kskSahb
+        zw3PUmVZAgMBAAECggEAAzO5TsUTN0hHkFWoZJWmK4Jni4o2XUrzMDcpvnDNralZ
+        BOO5iiBKb0x58c+ThEbRo7PPyu2jZXkEX0MfyY9WiPceNQqkU/Mh1ZdQApOplIUg
+        h3ONM4IuwolqX8qkpU4mvuiJf0hNThHK7mS58dZdSAQvtdm/+olUQb99v/z+44zz
+        pp/wTeMJDTZTqGBa8tqbZ8fju9JDjY7exDUgg2ujU7s8+73fvM1RivF8XDq3BE5n
+        itEVHECl4uqJ6IBLHrG5BiM/+voH7UpCXZ8I+wikUci6C2DsxS4umYQbwG/3HiT5
+        yvJXT54Z/Cqagp+ac2IkxGz0DLyA86WuIDqy1Ye+CQKBgQDoZoFvqlEayAvFOLzm
+        R8BKCYh6tdebfWoaZ9yXBI/+aT1SiDewNqsiZcjtArTRtG5F6cOMRBWROnSHAtQx
+        0IQoCPwT7ZdahXv8iZLLDjxFzkJ/bkrCm7cH5l/sHD8Rm8GAWDBVbCu8z8IHMpRQ
+        knWk7asbiZlwIoSpfhcTPcZj/QKBgQDRavli2fX+U7xycQJzhanvS58RAqJV0GEI
+        VLVw2k9OQoLmXF2NXD+cqOSo0SmbnpnHKGUJDFBon3js0PxV3ztXUG5+oqwviWjC
+        6KdXJKASd+BHHZhJVFryTGKxsvKT26egs5ogh9bfpKb9/9Qyk9x37MTh1F4WYcDf
+        p8LJdu+PjQKBgGQcG+/FN1DJEcDwUvcDu4JpHuB1Sp5RZQ5g5TYsofae0OqngQ2o
+        TwnvPKFURB39km8NZs4aWgwIWT/7aPrYbsVsMWJIO6Wj0KgVfyV3SWFsm1qXYR75
+        wttlUra76DMmnDE0TAXQJfscp+E/2YHnxUO5mbawDGewhuMYTMpeFwLlAoGANHf8
+        68t4WrRYLsQpvQ/sN8xWmkhyq9V9ujyfCRtpa042xci2l8hZF8MpJzLgneDq3n88
+        cTvomY37GjpyPoGjuIiqZogTZAWlfdAUvTyr7nSieK7tjNHZx4Nj5unS5UDPiu/0
+        2dmu+HGkdVc3r0RkpJdp7Lrsp+buEBtULm3iL7ECgYBIa8XiJnztoSXZVEqbxAw/
+        ZoB2blcsxdcf2IXJjU7ZVDkSVCfwSIwDRWCPaZr7uMIrWXmasAOdPiU+ds2We5AA
+        wNfxTCtSSrug4JVerpbrb6ML4aXfajerj4iznolJl/3j5VbNFyed1D63vP1HdDVh
+        +HI2WixVSy+DK9Il9j683w==
+        -----END PRIVATE KEY-----
+
+  chat:
+    image: deno_chatapp_chat
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    environment:
+      DATABASE_URL: postgres://postgres:secret@db:5432/chat
+      SESSION_SECRET: |
+        -----BEGIN PUBLIC KEY-----
+        MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvhzMgzNKGo2+gmPRDc8V
+        4DSog9QRW0F5XuXSh32I0vmgHirZlTNYdY/2U3UAd+cWgEdQYIA/zbEwV7QE858U
+        cMlsTfeU/Zggousmlr+tydFRf8R4iNgOZCcE4TKLN39fwf0UQEW2QjJnZtqfnR6a
+        KO0cziDQyye55qmSLnq752Loc6aPrv2uccu+TPG2xe3cCVjBMC9GLwH7hYrQr1NH
+        HPst8wt5zDbHnyuWdRHueDKStSY1YJOec456wWx8Kj37jFjvdgVc1MOA6pHwRlTo
+        oFzyjuUNblbOaVkd4MEP+z1b73020qu+G0IFhScDKnqAZrjsK/ZLJEmoW88Nz1Jl
+        WQIDAQAB
+        -----END PUBLIC KEY-----
+
+  web:
+    image: deno_chatapp_web
+    depends_on:
+      - chat
+      - user
+    environment:
+      - API_URL=http://chat:8010/api
+      - PUBLIC_API_URL=/api
+      - AUTH_URL=http://user:8020/auth
+
+  db:
+    image: postgres:17.2-alpine
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "chat"]
+      interval: 10s
+      retries: 5
+      start_period: 30s
+      timeout: 10s
+    environment:
+      - POSTGRES_DB=chat
+      - POSTGRES_PASSWORD=secret
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data:rw
+
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - chat
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    environment:
+      - BASE_URL=":80"
+    ports:
+      - "80:80"
+
+volumes:
+  postgresql_data:

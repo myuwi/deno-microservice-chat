@@ -1,0 +1,11 @@
+{
+  "lock": false,
+  "tasks": {
+    "start": "deno run -A main.ts",
+    "dev": "deno run -A --env-file --watch main.ts"
+  },
+  "imports": {
+    "hono": "npm:hono@^4.6.12"
+  },
+  "nodeModulesDir": "auto"
+}

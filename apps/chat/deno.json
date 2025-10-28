@@ -1,0 +1,18 @@
+{
+  "lock": false,
+  "tasks": {
+    "start": "deno run -A main.ts",
+    "dev": "deno run -A --env-file --watch main.ts",
+    "db:generate": "deno -A npm:drizzle-kit generate",
+    "db:push": "deno -A npm:drizzle-kit push"
+  },
+  "imports": {
+    "@std/async": "jsr:@std/async@^1.0.9",
+    "@types/pg": "npm:@types/pg@^8.11.10",
+    "drizzle-kit": "npm:drizzle-kit@^0.28.1",
+    "drizzle-orm": "npm:drizzle-orm@^0.36.4",
+    "hono": "npm:hono@^4.6.12",
+    "pg": "npm:pg@^8.13.1"
+  },
+  "nodeModulesDir": "auto"
+}

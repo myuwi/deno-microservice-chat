@@ -1,0 +1,5 @@
+{$BASE_URL} {
+	@api path /api/*
+  reverse_proxy @api chat:8010
+	reverse_proxy web:8000
+}

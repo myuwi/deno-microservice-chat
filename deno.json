@@ -1,0 +1,5 @@
+{
+  "tasks": {
+    "dev": "deno task --cwd apps/chat dev & deno task --cwd apps/user dev & deno task --cwd apps/web dev"
+  }
+}
